@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Foodie's Delight</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <h2>Login</h2>
+      <input type="email" id="loginEmail" placeholder="Email" required>
+      <input type="password" id="loginPassword" placeholder="Password" required>
+      <button onclick="login()">Login</button>
+      <p>Don’t have an account? <a href="signin.html">Sign Up</a></p>
+    </div>
+  </div>
+
+  <script>
+    // Auto redirect if already logged in
+    if (localStorage.getItem("isLoggedIn") === "true") {
+      window.location.href = "menu.html";
+    }
+
+    function login() {
+      let email = document.getElementById("loginEmail").value;
+      let password = document.getElementById("loginPassword").value;
+
+      let savedEmail = localStorage.getItem("userEmail");
+      let savedPassword = localStorage.getItem("userPassword");
+
+      if (!savedEmail || !savedPassword) {
+        alert("No account found! Please sign up first.");
+        window.location.href = "signin.html";
+      } else if (email === savedEmail && password === savedPassword) {
+        alert("Login successful!");
+        localStorage.setItem("isLoggedIn", "true");
+        window.location.href = "menu.html";
+      } else {
+        alert("Invalid email or password!");
+      }
+    }
+  </script>
+</body>
+</html>
+
